@@ -1,3 +1,20 @@
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1d4ed8,100:0f766e&height=175&section=header&text=CodeAlpha%20Internship%20%E2%80%94%20Task%202%20EDA&fontSize=32&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=Diwali%20Sales%20Dataset%20%7C%20Data%20Cleaning%2C%20Statistics%20%26%20Hypothesis%20Testing&descAlignY=60&descSize=14" width="100%" alt="CodeAlpha Task 2 EDA Banner"/>
+</p>
+
+<p align="center">
+  <a href="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&pause=1000&color=38BDF8&center=true&vCenter=true&width=740&lines=11%2C243+Clean+Rows+%C3%97+13+snake_case+Columns;Kruskal-Wallis+H+%26+Mann-Whitney+U+Hypothesis+Tests;Outlier+Root-Cause+Audit+(Auto+%26+55%2B+Cohorts)">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&pause=1000&color=38BDF8&center=true&vCenter=true&width=740&lines=11%2C243+Clean+Rows+%C3%97+13+snake_case+Columns;Kruskal-Wallis+H+%26+Mann-Whitney+U+Hypothesis+Tests;Outlier+Root-Cause+Audit+(Auto+%26+55%2B+Cohorts)" alt="Typing SVG"/>
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/CodeAlpha-Task%202%20EDA-1d4ed8?style=for-the-badge" alt="CodeAlpha Task 2"/>
+  <img src="https://img.shields.io/badge/Dataset-Diwali%20Sales-0f766e?style=for-the-badge" alt="Diwali Sales"/>
+  <img src="https://img.shields.io/badge/Clean%20Rows-11%2C243-2563eb?style=for-the-badge" alt="Clean Rows"/>
+  <img src="https://img.shields.io/badge/Executed%20Notebook-Ready-16a34a?style=for-the-badge" alt="Executed Notebook"/>
+</p>
+
 # CodeAlpha Data Analytics Internship — Task 2: Exploratory Data Analysis (EDA)
 
 **Dataset Analyzed:** `Diwali_Sales_Data.csv`  
@@ -87,11 +104,3 @@ TASK 2: Exploratory Data Analysis (EDA): Ask meaningful questions about the data
 ├── scripts/
 │   └── eda_pipeline.py
 └── README.md
-```
-
-## 9. How to Reproduce Manually
-
-```bash
-pip install pandas numpy scipy matplotlib seaborn plotly nbformat>=4.2.0
-python scripts/eda_pipeline.py --input <path_to_dataset> --out-dir . --project-title "CodeAlpha Data Analytics Internship — Task 2: Exploratory Data Analysis (EDA)" --perspective "CodeAlpha Internship — Task 2: Exploratory Data Analysis"
-```
