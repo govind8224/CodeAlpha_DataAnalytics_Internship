@@ -1,0 +1,724 @@
+{
+  "project_title": "CodeAlpha Data Analytics Internship \u2014 Task 2: Exploratory Data Analysis (EDA)",
+  "perspective": "CodeAlpha Internship \u2014 Task 2: Exploratory Data Analysis",
+  "task_brief": "TASK 2: Exploratory Data Analysis (EDA): Ask meaningful questions about the dataset before analysis; Explore the data structure, including variables and data types; Identify trends, patterns and anomalies within the data; Test hypotheses and validate assumptions using statistics and visualization; Detect potential data issues or problems to address in further analysis.",
+  "audit": {
+    "raw_shape": [
+      11251,
+      15
+    ],
+    "dropped_empty_or_unnamed_cols": [
+      "Status",
+      "unnamed1"
+    ],
+    "coerced_numeric_cols": [],
+    "cleaned_whitespace_artifacts": 813,
+    "duplicate_rows_removed": 8,
+    "missing_before": {
+      "Amount": 12,
+      "Status": 11251,
+      "unnamed1": 11251
+    },
+    "column_mapping": {
+      "User_ID": "user_id",
+      "Cust_name": "cust_name",
+      "Product_ID": "product_id",
+      "Gender": "gender",
+      "Age Group": "age_group",
+      "Age": "age",
+      "Marital_Status": "marital_status",
+      "State": "state",
+      "Zone": "zone",
+      "Occupation": "occupation",
+      "Product_Category": "product_category",
+      "Orders": "orders",
+      "Amount": "amount"
+    },
+    "cleaned_shape": [
+      11243,
+      13
+    ],
+    "missing_after": {
+      "amount": 12
+    },
+    "encoding_used": "latin1"
+  },
+  "profile": {
+    "pre_analysis_questions": [
+      {
+        "id": 1,
+        "theme": "Segment Volume vs. Ticket-Size Drivers",
+        "question": "Which segments across `gender`, `age_group`, `state`, `zone` generate the largest share of `amount`, and is their leadership driven by higher transaction frequency or larger per-record ticket size?"
+      },
+      {
+        "id": 2,
+        "theme": "Distributions & Multi-Modal Price/Value Tiers",
+        "question": "Are `age`, `marital_status`, `orders`, `amount` normally distributed or skewed/multi-modal across distinct operational tiers, requiring non-parametric rank statistics?"
+      },
+      {
+        "id": 3,
+        "theme": "Feature Relationships & Statistical Significance",
+        "question": "Do continuous variables correlate monotonically with `amount`, and do group differences across `gender`, `age_group`, `state`, `zone` remain statistically significant at alpha = 0.05?"
+      },
+      {
+        "id": 4,
+        "theme": "Anomaly & Outlier Root-Cause Attribution",
+        "question": "Are IQR outliers in `age`, `marital_status`, `orders`, `amount` caused by corrupted data-entry errors, or do they trace cleanly to legitimate high-value categories/cohorts?"
+      },
+      {
+        "id": 5,
+        "theme": "Data Quality & Modeling Readiness",
+        "question": "What structural data issues (encoding artifacts, null targets, rounding precision, or skew) must be resolved before downstream ML modeling or BI dashboarding?"
+      }
+    ],
+    "numeric_columns": [
+      "user_id",
+      "age",
+      "marital_status",
+      "orders",
+      "amount"
+    ],
+    "analytical_numeric_columns": [
+      "age",
+      "marital_status",
+      "orders",
+      "amount"
+    ],
+    "categorical_columns": [
+      "cust_name",
+      "gender",
+      "age_group",
+      "state",
+      "zone",
+      "occupation",
+      "product_category"
+    ],
+    "primary_metric": "amount",
+    "numeric_summary": {
+      "user_id": {
+        "count": 11243,
+        "sum": 11276785132.0,
+        "mean": 1003004.9926,
+        "std": 1716.1411,
+        "min": 1000001.0,
+        "q1": 1001494.0,
+        "median": 1003065.0,
+        "q3": 1004430.0,
+        "max": 1006040.0,
+        "iqr": 2936.0,
+        "skewness": 0.0026,
+        "iqr_outlier_count": 0,
+        "upper_fence": 1008834.0,
+        "outlier_drivers": {}
+      },
+      "age": {
+        "count": 11243,
+        "sum": 398259.0,
+        "mean": 35.4228,
+        "std": 12.7564,
+        "min": 12.0,
+        "q1": 27.0,
+        "median": 33.0,
+        "q3": 43.0,
+        "max": 92.0,
+        "iqr": 16.0,
+        "skewness": 1.1829,
+        "iqr_outlier_count": 283,
+        "upper_fence": 67.0,
+        "outlier_drivers": {
+          "age_group": {
+            "55+": 283
+          }
+        }
+      },
+      "marital_status": {
+        "count": 11243,
+        "sum": 4725.0,
+        "mean": 0.4203,
+        "std": 0.4936,
+        "min": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 1.0,
+        "max": 1.0,
+        "iqr": 1.0,
+        "skewness": 0.3231,
+        "iqr_outlier_count": 0,
+        "upper_fence": 2.5,
+        "outlier_drivers": {}
+      },
+      "orders": {
+        "count": 11243,
+        "sum": 27981.0,
+        "mean": 2.4887,
+        "std": 1.115,
+        "min": 1.0,
+        "q1": 1.0,
+        "median": 2.0,
+        "q3": 3.0,
+        "max": 4.0,
+        "iqr": 2.0,
+        "skewness": 0.0204,
+        "iqr_outlier_count": 0,
+        "upper_fence": 6.0,
+        "outlier_drivers": {}
+      },
+      "amount": {
+        "count": 11231,
+        "sum": 106178828.43,
+        "mean": 9454.085,
+        "std": 5221.7288,
+        "min": 188.0,
+        "q1": 5443.0,
+        "median": 8109.0,
+        "q3": 12677.5,
+        "max": 23952.0,
+        "iqr": 7234.5,
+        "skewness": 0.5569,
+        "iqr_outlier_count": 17,
+        "upper_fence": 23529.25,
+        "outlier_drivers": {
+          "product_category": {
+            "Auto": 17
+          }
+        }
+      }
+    },
+    "categorical_summary": {
+      "cust_name": {
+        "unique_count": 1250,
+        "top_values": [
+          {
+            "value": "Vishakha",
+            "count": 42,
+            "pct": 0.37
+          },
+          {
+            "value": "Shreyshi",
+            "count": 32,
+            "pct": 0.28
+          },
+          {
+            "value": "Sudevi",
+            "count": 30,
+            "pct": 0.27
+          },
+          {
+            "value": "Akshat",
+            "count": 29,
+            "pct": 0.26
+          },
+          {
+            "value": "Alejandro",
+            "count": 28,
+            "pct": 0.25
+          }
+        ],
+        "primary_metric_by_category": {}
+      },
+      "gender": {
+        "unique_count": 2,
+        "top_values": [
+          {
+            "value": "F",
+            "count": 7838,
+            "pct": 69.71
+          },
+          {
+            "value": "M",
+            "count": 3405,
+            "pct": 30.29
+          }
+        ],
+        "primary_metric_by_category": {
+          "F": {
+            "sum": 74307682.43,
+            "share_pct": 69.98,
+            "mean": 9492.55,
+            "median": 8114.5,
+            "count": 7828
+          },
+          "M": {
+            "sum": 31871146.0,
+            "share_pct": 30.02,
+            "mean": 9365.6,
+            "median": 8096.0,
+            "count": 3403
+          }
+        }
+      },
+      "age_group": {
+        "unique_count": 7,
+        "top_values": [
+          {
+            "value": "26-35",
+            "count": 4538,
+            "pct": 40.36
+          },
+          {
+            "value": "36-45",
+            "count": 2285,
+            "pct": 20.32
+          },
+          {
+            "value": "18-25",
+            "count": 1878,
+            "pct": 16.7
+          },
+          {
+            "value": "46-50",
+            "count": 987,
+            "pct": 8.78
+          },
+          {
+            "value": "51-55",
+            "count": 831,
+            "pct": 7.39
+          }
+        ],
+        "primary_metric_by_category": {
+          "26-35": {
+            "sum": 42581768.94,
+            "share_pct": 40.1,
+            "mean": 9387.52,
+            "median": 8103.5,
+            "count": 4536
+          },
+          "36-45": {
+            "sum": 22135136.49,
+            "share_pct": 20.85,
+            "mean": 9699.88,
+            "median": 8220.5,
+            "count": 2282
+          },
+          "18-25": {
+            "sum": 17235530.0,
+            "share_pct": 16.23,
+            "mean": 9177.6,
+            "median": 8019.5,
+            "count": 1878
+          },
+          "46-50": {
+            "sum": 9207844.0,
+            "share_pct": 8.67,
+            "mean": 9367.08,
+            "median": 8088.0,
+            "count": 983
+          },
+          "51-55": {
+            "sum": 8237909.0,
+            "share_pct": 7.76,
+            "mean": 9937.16,
+            "median": 8575.0,
+            "count": 829
+          },
+          "55+": {
+            "sum": 4080987.0,
+            "share_pct": 3.84,
+            "mean": 9557.35,
+            "median": 8187.0,
+            "count": 427
+          }
+        }
+      },
+      "state": {
+        "unique_count": 16,
+        "top_values": [
+          {
+            "value": "Uttar Pradesh",
+            "count": 1944,
+            "pct": 17.29
+          },
+          {
+            "value": "Maharashtra",
+            "count": 1523,
+            "pct": 13.55
+          },
+          {
+            "value": "Karnataka",
+            "count": 1305,
+            "pct": 11.61
+          },
+          {
+            "value": "Delhi",
+            "count": 1107,
+            "pct": 9.85
+          },
+          {
+            "value": "Madhya Pradesh",
+            "count": 923,
+            "pct": 8.21
+          }
+        ],
+        "primary_metric_by_category": {
+          "Uttar Pradesh": {
+            "sum": 19346055.0,
+            "share_pct": 18.22,
+            "mean": 9961.92,
+            "median": 8648.5,
+            "count": 1942
+          },
+          "Maharashtra": {
+            "sum": 14404467.0,
+            "share_pct": 13.57,
+            "mean": 9464.17,
+            "median": 8302.0,
+            "count": 1522
+          },
+          "Karnataka": {
+            "sum": 13523540.0,
+            "share_pct": 12.74,
+            "mean": 10370.81,
+            "median": 9824.5,
+            "count": 1304
+          },
+          "Delhi": {
+            "sum": 11603819.45,
+            "share_pct": 10.93,
+            "mean": 10510.71,
+            "median": 9950.5,
+            "count": 1104
+          },
+          "Madhya Pradesh": {
+            "sum": 8101142.0,
+            "share_pct": 7.63,
+            "mean": 8796.03,
+            "median": 7799.0,
+            "count": 921
+          },
+          "Andhra Pradesh": {
+            "sum": 8037146.99,
+            "share_pct": 7.57,
+            "mean": 9910.17,
+            "median": 8103.0,
+            "count": 811
+          }
+        }
+      },
+      "zone": {
+        "unique_count": 5,
+        "top_values": [
+          {
+            "value": "Central",
+            "count": 4294,
+            "pct": 38.19
+          },
+          {
+            "value": "Southern",
+            "count": 2695,
+            "pct": 23.97
+          },
+          {
+            "value": "Western",
+            "count": 1951,
+            "pct": 17.35
+          },
+          {
+            "value": "Northern",
+            "count": 1490,
+            "pct": 13.25
+          },
+          {
+            "value": "Eastern",
+            "count": 813,
+            "pct": 7.23
+          }
+        ],
+        "primary_metric_by_category": {
+          "Central": {
+            "sum": 41571960.45,
+            "share_pct": 39.15,
+            "mean": 9697.21,
+            "median": 8416.0,
+            "count": 4287
+          },
+          "Southern": {
+            "sum": 26606668.98,
+            "share_pct": 25.06,
+            "mean": 9879.94,
+            "median": 8363.0,
+            "count": 2693
+          },
+          "Western": {
+            "sum": 18342626.0,
+            "share_pct": 17.28,
+            "mean": 9416.13,
+            "median": 8265.5,
+            "count": 1948
+          },
+          "Northern": {
+            "sum": 12616448.0,
+            "share_pct": 11.88,
+            "mean": 8467.41,
+            "median": 7892.0,
+            "count": 1490
+          },
+          "Eastern": {
+            "sum": 7041125.0,
+            "share_pct": 6.63,
+            "mean": 8660.67,
+            "median": 7839.0,
+            "count": 813
+          }
+        }
+      },
+      "occupation": {
+        "unique_count": 15,
+        "top_values": [
+          {
+            "value": "IT Sector",
+            "count": 1586,
+            "pct": 14.11
+          },
+          {
+            "value": "Healthcare",
+            "count": 1408,
+            "pct": 12.52
+          },
+          {
+            "value": "Aviation",
+            "count": 1309,
+            "pct": 11.64
+          },
+          {
+            "value": "Banking",
+            "count": 1139,
+            "pct": 10.13
+          },
+          {
+            "value": "Govt",
+            "count": 854,
+            "pct": 7.6
+          }
+        ],
+        "primary_metric_by_category": {
+          "IT Sector": {
+            "sum": 14741862.0,
+            "share_pct": 13.88,
+            "mean": 9324.39,
+            "median": 8076.0,
+            "count": 1581
+          },
+          "Healthcare": {
+            "sum": 13034587.49,
+            "share_pct": 12.28,
+            "mean": 9257.52,
+            "median": 8085.5,
+            "count": 1408
+          },
+          "Aviation": {
+            "sum": 12599994.0,
+            "share_pct": 11.87,
+            "mean": 9625.66,
+            "median": 8118.0,
+            "count": 1309
+          },
+          "Banking": {
+            "sum": 10770610.95,
+            "share_pct": 10.14,
+            "mean": 9472.83,
+            "median": 8095.0,
+            "count": 1137
+          },
+          "Govt": {
+            "sum": 8517212.0,
+            "share_pct": 8.02,
+            "mean": 9973.32,
+            "median": 8638.0,
+            "count": 854
+          },
+          "Hospitality": {
+            "sum": 6337633.0,
+            "share_pct": 5.97,
+            "mean": 9053.76,
+            "median": 8079.0,
+            "count": 700
+          }
+        }
+      },
+      "product_category": {
+        "unique_count": 18,
+        "top_values": [
+          {
+            "value": "Clothing & Apparel",
+            "count": 2653,
+            "pct": 23.6
+          },
+          {
+            "value": "Food",
+            "count": 2493,
+            "pct": 22.17
+          },
+          {
+            "value": "Electronics & Gadgets",
+            "count": 2082,
+            "pct": 18.52
+          },
+          {
+            "value": "Footwear & Shoes",
+            "count": 1064,
+            "pct": 9.46
+          },
+          {
+            "value": "Household items",
+            "count": 520,
+            "pct": 4.63
+          }
+        ],
+        "primary_metric_by_category": {
+          "Food": {
+            "sum": 33933883.5,
+            "share_pct": 31.96,
+            "mean": 13628.07,
+            "median": 15232.0,
+            "count": 2490
+          },
+          "Clothing & Apparel": {
+            "sum": 16484472.0,
+            "share_pct": 15.53,
+            "mean": 6213.52,
+            "median": 6919.0,
+            "count": 2653
+          },
+          "Electronics & Gadgets": {
+            "sum": 15607657.0,
+            "share_pct": 14.7,
+            "mean": 7496.47,
+            "median": 7902.0,
+            "count": 2082
+          },
+          "Footwear & Shoes": {
+            "sum": 15575209.45,
+            "share_pct": 14.67,
+            "mean": 14707.47,
+            "median": 16289.0,
+            "count": 1059
+          },
+          "Furniture": {
+            "sum": 5440051.99,
+            "share_pct": 5.12,
+            "mean": 15454.69,
+            "median": 16277.5,
+            "count": 352
+          },
+          "Games & Toys": {
+            "sum": 4331694.0,
+            "share_pct": 4.08,
+            "mean": 11222.01,
+            "median": 10142.5,
+            "count": 386
+          }
+        }
+      }
+    },
+    "top_correlations": [
+      {
+        "feature_a": "age",
+        "feature_b": "amount",
+        "pearson_r": 0.0304,
+        "spearman_rho": 0.038
+      },
+      {
+        "feature_a": "marital_status",
+        "feature_b": "amount",
+        "pearson_r": -0.0178,
+        "spearman_rho": -0.018
+      },
+      {
+        "feature_a": "orders",
+        "feature_b": "amount",
+        "pearson_r": -0.0126,
+        "spearman_rho": -0.013
+      },
+      {
+        "feature_a": "age",
+        "feature_b": "marital_status",
+        "pearson_r": -0.0124,
+        "spearman_rho": -0.0078
+      },
+      {
+        "feature_a": "age",
+        "feature_b": "orders",
+        "pearson_r": 0.008,
+        "spearman_rho": 0.007
+      },
+      {
+        "feature_a": "marital_status",
+        "feature_b": "orders",
+        "pearson_r": -0.0034,
+        "spearman_rho": -0.0034
+      }
+    ],
+    "group_tests": [
+      {
+        "test": "Kruskal-Wallis H",
+        "grouping_col": "product_category",
+        "group_count": 18,
+        "metric_col": "amount",
+        "statistic": 7332.85,
+        "p_value": 0.0,
+        "significant_at_0_05": true
+      },
+      {
+        "test": "Kruskal-Wallis H",
+        "grouping_col": "state",
+        "group_count": 16,
+        "metric_col": "amount",
+        "statistic": 233.88,
+        "p_value": 0.0,
+        "significant_at_0_05": true
+      },
+      {
+        "test": "Kruskal-Wallis H",
+        "grouping_col": "zone",
+        "group_count": 5,
+        "metric_col": "amount",
+        "statistic": 75.33,
+        "p_value": 0.0,
+        "significant_at_0_05": true
+      },
+      {
+        "test": "Kruskal-Wallis H",
+        "grouping_col": "occupation",
+        "group_count": 15,
+        "metric_col": "amount",
+        "statistic": 31.78,
+        "p_value": 0.0043,
+        "significant_at_0_05": true
+      },
+      {
+        "test": "Kruskal-Wallis H",
+        "grouping_col": "age_group",
+        "group_count": 7,
+        "metric_col": "amount",
+        "statistic": 21.78,
+        "p_value": 0.0013,
+        "significant_at_0_05": true
+      },
+      {
+        "test": "Mann-Whitney U",
+        "grouping_col": "gender",
+        "group_count": 2,
+        "metric_col": "amount",
+        "statistic": 13515778.5,
+        "p_value": 0.2135,
+        "significant_at_0_05": false
+      }
+    ],
+    "data_issues": [
+      "Missing Values in `amount`: 12 rows (0.11%) require pairwise exclusion in EDA and group-median imputation or dropping before supervised ML.",
+      "Fractional Precision Anomaly in `amount`: 5 rows have decimal fractions (e.g., [23799.99, 20951.5, 20805.45]) while the remainder are whole numbers; verify tax/discount rounding rules.",
+      "Skewed Target Distribution (`amount` skewness = 0.5569): Avoid Gaussian/OLS linear assumptions; use non-parametric tests and tree-based models (LightGBM, XGBoost, Random Forest)."
+    ]
+  },
+  "charts": [
+    "01_primary_distribution.png",
+    "02_top_category_breakdown.png",
+    "03_correlation_heatmap.png",
+    "04_business_drivers.png"
+  ],
+  "notebook": "artifacts/file_generation/ttl=63d/intermediate/CodeAlpha_Task2_Diwali_Sales_EDA/notebooks/diwali_sales_data_eda.ipynb",
+  "notebook_executed": false,
+  "pdf_report": "artifacts/file_generation/ttl=63d/intermediate/CodeAlpha_Task2_Diwali_Sales_EDA/reports/EDA_Findings_Report.pdf",
+  "readme": "artifacts/file_generation/ttl=63d/intermediate/CodeAlpha_Task2_Diwali_Sales_EDA/README.md"
+}
